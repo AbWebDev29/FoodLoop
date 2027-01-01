@@ -1,0 +1,1 @@
+document.querySelector('#login-form').addEventListener('submit',async e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.target));const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}),d=await r.json();if(!r.ok){document.querySelector('#login-error').textContent=d.error;return}location.href=d.next})
